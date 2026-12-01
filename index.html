@@ -457,7 +457,8 @@ html.qz-lock .gift,html.qz-lock .gift-pop,html.qz-lock .float-cta{display:none}
 .qz-opt{display:flex;align-items:center;width:100%;min-height:54px;text-align:left;background:rgba(255,255,255,.04);border:1px solid var(--line-2);border-radius:14px;padding:14px 16px;color:var(--ink);font:500 .95rem 'Montserrat',sans-serif;cursor:pointer;transition:.2s}
 .qz-opt:hover,.qz-opt:focus-visible{border-color:var(--brand);background:rgba(224,22,127,.12);outline:none}
 .qz-opt.on{border-color:var(--brand);background:rgba(224,22,127,.22)}
-.qz-back{background:none;border:0;color:var(--muted);font:500 .86rem 'Montserrat',sans-serif;cursor:pointer;padding:14px 0 0}
+.qz-back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--gold);font:600 .92rem 'Montserrat',sans-serif;cursor:pointer;padding:16px 4px 4px}
+.qz-back:hover{color:var(--ink)}
 .qz .field{margin-bottom:14px}
 .qz .field input,.qz .field select{font-size:16px}
 .qz-pref{display:flex;flex-wrap:wrap;gap:8px}
@@ -1433,7 +1434,8 @@ html.qz-lock .gift,html.qz-lock .gift-pop,html.qz-lock .float-cta{display:none}
       '<div class="qz-card"><div class="pn">' + esc(t('Твой формат')) + ': ' + esc(t(p.name)) + '</div>' + price + '<p>' + esc(t(p.why)) + '</p></div>' +
       '<div class="qz-gift-ok">🎁 ' + esc(Q.ok ? t('Подарок закреплён: стартовый набор мастера — при записи на обучение.') : t('Подарок ждёт: напиши нам, чтобы закрепить стартовый набор мастера.')) + '</div>' +
       '<div class="qz-acts"><a class="btn btn-primary" href="' + esc(cal) + '" target="_blank" rel="noopener" data-contact="calendly">📅 ' + esc(t('Выбрать время консультации')) + '</a>' +
-      '<a class="btn btn-ghost" href="' + esc(CFG.bot) + '" target="_blank" rel="noopener" data-contact="telegram">✈️ ' + esc(t('Написать в Telegram')) + '</a></div>';
+      '<a class="btn btn-ghost" href="' + esc(CFG.bot) + '" target="_blank" rel="noopener" data-contact="telegram">✈️ ' + esc(t('Написать в Telegram')) + '</a></div>' +
+      (Q.ok ? '' : backBtn());  // заявка не ушла — дать вернуться и поправить контакты
   }
   function saveContact(){
     var n = document.getElementById('qz-name'), ph = document.getElementById('qz-phone'), tg = document.getElementById('qz-tg');
